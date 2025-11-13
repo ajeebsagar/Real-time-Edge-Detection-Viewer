@@ -1,0 +1,89 @@
+// Top-level build file
+buildscript {
+	repositories {
+		google()
+		mavenCentral()
+	}
+	dependencies {
+		classpath("com.android.tools.build:gradle:8.6.0")
+// Top-level build file
+
+// Apply the Kotlin Gradle plugin
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+// Apply the plugins at the top level
+        plugins {
+            // It's recommended to use alias for version management from libs.versions.toml
+            alias(libs.plugins.android.application) apply false
+            alias(libs.plugins.jetbrains.kotlin.android) apply false
+        }
+
+// The buildscript block is still needed for older classpath dependencies, but the plugins are now handled above.
+        buildscript {
+            repositories {
+                google()
+                mavenCentral()
+            }
+            dependencies {
+                // Classpath for the Android Gradle Plugin
+                classpath("com.android.tools.build:gradle:8.6.0")
+
+                // The kotlin-gradle-plugin is often applied via the plugins block now,
+                // but if you need it as a classpath for other reasons, it would go here.
+                // classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24") // Example
+            }
+        }
+
+        allprojects {
+            repositories {
+                google()
+                mavenCentral()
+            }
+        }
+
+        tasks.register("clean", Delete::class) {
+            delete(rootProject.buildDir)
+        }        plugins {
+            alias(libs.plugins.android.application) apply false
+            alias(libs.plugins.jetbrains.kotlin.android) apply false
+        }
+
+        buildscript {
+            repositories {
+                google()
+                mavenCentral()
+            }
+            dependencies {
+                // This classpath is often handled by the plugins block now,
+                // but can be kept for older project structures.
+                classpath("com.android.tools.build:gradle:8.6.0")
+                // The kotlin-gradle-plugin is now applied via the plugins block above
+                // classpath(kotlin("gradle-plugin", version = "1.9.24")) // This line is no longer needed here
+            }
+        }
+
+        allprojects {
+            repositories {
+                google()
+                mavenCentral()
+            }
+        }
+
+        tasks.register("clean", Delete::class) {
+            delete(rootProject.buildDir)
+        }		kotlin("gradle-plugin", version = "1.9.24")
+	}
+}
+
+allprojects {
+	repositories {
+		google()
+		mavenCentral()
+	}
+}
+
+tasks.register("clean", Delete::class) {
+	delete(rootProject.buildDir)
+}
+
+
